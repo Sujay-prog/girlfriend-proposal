@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will you be my girlfriend?</title>
+  <style>
+    body {
+      background: #ffeaf4;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 60px;
+      font-size: 3rem;
+      color: #ff4d6d;
+    }
+
+    .buttons {
+      margin-top: 40px;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 1.4rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff6f91;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ffffff;
+      border: 2px solid #ff6f91;
+      color: #ff6f91;
+      margin-left: 20px;
+    }
+
+    #promiseBox {
+      display: none;
+      margin-top: 40px;
+      font-size: 1.5rem;
+      color: #3d3d3d;
+    }
+
+    /* Floating bears */
+    .bear {
+      position: absolute;
+      width: 120px;
+      opacity: 0.8;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    #bear1 { left: 5%; top: 20%; animation-delay: 0s; }
+    #bear2 { right: 5%; top: 50%; animation-delay: 2s; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating cute bears -->
+  <img id="bear1" class="bear" src="https://cdn-icons-png.flaticon.com/512/825/825535.png">
+  <img id="bear2" class="bear" src="https://cdn-icons-png.flaticon.com/512/825/825535.png">
+
+  <h1>Will you be my girlfriend? 🩷</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div id="promiseBox">
+    <h2>Things I’ll do as your boyfriend:</h2>
+    <p>1. Take care of you very well 🫶</p>
+    <p>2. Spend time with you all the time (except exam time 😭)</p>
+    <p>3. Give you good food 🍱🍫</p>
+    <p>4. Take you out 🧋🌙</p>
+    <p>5. Make sure I’m never an ass 😌✨</p>
+    <p>6. And anything else you want 🤍</p>
+  </div>
+
+  <script>
+    let yesBtn = document.getElementById("yesBtn");
+    let noBtn = document.getElementById("noBtn");
+    let promiseBox = document.getElementById("promiseBox");
+
+    let yesSize = 1;
+
+    noBtn.addEventListener("click", function() {
+      yesSize += 0.5;
+      yesBtn.style.transform = `scale(${yesSize})`;
+
+      if (yesSize > 5) {
+        yesBtn.style.transform = "scale(20)";
+        yesBtn.innerText = "CLICK ME NOW 😭💗";
+      }
+    });
+
+    yesBtn.addEventListener("click", function() {
+      promiseBox.style.display = "block";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
